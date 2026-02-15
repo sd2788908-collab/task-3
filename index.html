@@ -1,0 +1,1449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Projects - Responsive, Quiz, Carousel & API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .project-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .project-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .project-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Navigation Tabs */
+        .main-tabs {
+            display: flex;
+            background: #2d3748;
+            flex-wrap: wrap;
+        }
+
+        .main-tab-button {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            background: #2d3748;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .main-tab-button:hover {
+            background: #4a5568;
+        }
+
+        .main-tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .main-tab-content {
+            display: none;
+        }
+
+        .main-tab-content.active {
+            display: block;
+        }
+
+        /* ============ RESPONSIVE DESIGN STYLES ============ */
+        .responsive-content {
+            padding: 40px 20px;
+        }
+
+        .responsive-nav {
+            background: #f7fafc;
+            padding: 0;
+            margin: 0 -20px;
+        }
+
+        .responsive-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .responsive-nav ul li a {
+            display: block;
+            padding: 15px 25px;
+            color: #2d3748;
+            text-decoration: none;
+            transition: background 0.3s;
+            font-weight: 500;
+        }
+
+        .responsive-nav ul li a:hover {
+            background: #e2e8f0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .sidebar {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .sidebar h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            padding: 12px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .sidebar ul li:hover {
+            transform: translateX(10px);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 10px;
+        }
+
+        /* ============ QUIZ & CAROUSEL STYLES ============ */
+        .sub-tabs {
+            display: flex;
+            background: #f7fafc;
+            border-bottom: 2px solid #e2e8f0;
+            margin: 0 -40px;
+            padding: 0 40px;
+        }
+
+        .sub-tab-button {
+            flex: 1;
+            padding: 15px 20px;
+            background: transparent;
+            color: #2d3748;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .sub-tab-button:hover {
+            background: #e2e8f0;
+        }
+
+        .sub-tab-button.active {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .sub-tab-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .sub-tab-content.active {
+            display: block;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h2 {
+            color: #2d3748;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .question-card {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option.correct {
+            background: #48bb78;
+            color: white;
+            border-color: #48bb78;
+        }
+
+        .option.incorrect {
+            background: #f56565;
+            color: white;
+            border-color: #f56565;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .result-card h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .carousel-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .carousel-header h2 {
+            color: #2d3748;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 30px 20px 20px;
+        }
+
+        .carousel-caption h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+
+        .carousel-btn {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #cbd5e0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator.active {
+            background: #667eea;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* ============ API STYLES ============ */
+        .api-content {
+            padding: 40px 20px;
+        }
+
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .api-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .api-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .api-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .api-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+
+        .api-card-title h3 {
+            color: #2d3748;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .api-card-title p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .api-btn {
+            width: 100%;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .api-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 25px;
+            color: #667eea;
+            font-size: 1rem;
+        }
+
+        .spinner {
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #f56565;
+            font-size: 0.9rem;
+        }
+
+        /* Weather Display */
+        .weather-display {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .weather-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .weather-temp {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .weather-icon {
+            font-size: 4rem;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .weather-item {
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .weather-item-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .weather-item-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Joke Display */
+        .joke-display {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            margin-top: 15px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .joke-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .joke-punchline {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .joke-category {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        /* User Display */
+        .user-display {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin-right: 15px;
+        }
+
+        .user-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .user-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .user-item {
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 768px) {
+            .project-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .main-tab-button {
+                font-size: 0.9rem;
+                padding: 15px 10px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .api-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .carousel {
+                height: 300px;
+            }
+
+            .weather-temp {
+                font-size: 2.5rem;
+            }
+
+            .weather-icon {
+                font-size: 3rem;
+            }
+
+            .weather-details,
+            .user-details {
+                grid-template-columns: 1fr;
+            }
+
+            .sub-tabs {
+                margin: 0 -20px;
+                padding: 0 20px;
+            }
+
+            .sub-tab-content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .project-header {
+                padding: 30px 15px;
+            }
+
+            .project-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .responsive-content,
+            .api-content {
+                padding: 20px 10px;
+            }
+        }
+
+        /* Desktop Large */
+        @media (min-width: 1200px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="project-header">
+            <h1>🚀 Complete JavaScript Projects</h1>
+            <p>Responsive Design • Interactive Quiz & Carousel • API Data Fetching</p>
+        </div>
+
+        <!-- Main Navigation -->
+        <div class="main-tabs">
+            <button class="main-tab-button active" onclick="switchMainTab('responsive')">
+                📱 Responsive Design
+            </button>
+            <button class="main-tab-button" onclick="switchMainTab('interactive')">
+                🎮 Quiz & Carousel
+            </button>
+            <button class="main-tab-button" onclick="switchMainTab('api')">
+                🌐 API Data Fetch
+            </button>
+        </div>
+
+        <!-- ============ TAB 1: RESPONSIVE DESIGN ============ -->
+        <div id="responsive" class="main-tab-content active">
+            <div class="responsive-content">
+                <h2 style="color: #2d3748; font-size: 1.8rem; margin-bottom: 15px;">Welcome to Responsive Design</h2>
+                <p style="color: #4a5568; font-size: 1rem; line-height: 1.7; margin-bottom: 20px;">
+                    This webpage demonstrates responsive design using media queries. Resize your browser window 
+                    or view on different devices to see how the layout, font sizes, and elements adapt seamlessly.
+                </p>
+
+                <nav class="responsive-nav">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Mobile First</h3>
+                        <p>Optimized for smartphones with touch-friendly interfaces and readable text sizes.</p>
+                        <span class="badge">📱 Mobile Ready</span>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <h3>Tablet Optimized</h3>
+                        <p>Perfect layout adjustments for tablet devices with balanced spacing.</p>
+                        <span class="badge">📱 Tablet Ready</span>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <h3>Desktop Enhanced</h3>
+                        <p>Full-featured experience on desktop with expanded layouts.</p>
+                        <span class="badge">🖥️ Desktop Ready</span>
+                    </div>
+                </div>
+
+                <div class="sidebar">
+                    <h2>Key Features</h2>
+                    <ul>
+                        <li>✅ Fluid grid layouts that scale proportionally</li>
+                        <li>✅ Flexible images that resize within containers</li>
+                        <li>✅ Media queries for device-specific styling</li>
+                        <li>✅ Touch-friendly navigation on mobile</li>
+                        <li>✅ Optimized typography for readability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB 2: QUIZ & CAROUSEL ============ -->
+        <div id="interactive" class="main-tab-content">
+            <div class="sub-tabs">
+                <button class="sub-tab-button active" onclick="switchSubTab('quiz')">📝 Interactive Quiz</button>
+                <button class="sub-tab-button" onclick="switchSubTab('carousel')">🖼️ Image Carousel</button>
+            </div>
+
+            <!-- Quiz Sub-Tab -->
+            <div id="quiz" class="sub-tab-content active">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h2>JavaScript Knowledge Quiz</h2>
+                        <p style="color: #718096;">Test your JavaScript skills!</p>
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-content">
+                        <div class="question-card">
+                            <div class="question-text" id="question"></div>
+                            <div class="options" id="options"></div>
+                        </div>
+
+                        <div class="quiz-buttons">
+                            <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()">Previous</button>
+                            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+                            <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()" style="display: none;">Submit Quiz</button>
+                        </div>
+                    </div>
+
+                    <div id="result" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Carousel Sub-Tab -->
+            <div id="carousel" class="sub-tab-content">
+                <div class="carousel-container">
+                    <div class="carousel-header">
+                        <h2>Beautiful Image Carousel</h2>
+                        <p style="color: #718096;">Explore stunning images with smooth transitions</p>
+                    </div>
+
+                    <div class="carousel">
+                        <div class="carousel-track" id="carouselTrack">
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop" alt="Mountain">
+                                <div class="carousel-caption">
+                                    <h3>Mountain Landscape</h3>
+                                    <p>Majestic peaks reaching the sky</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=500&fit=crop" alt="Beach">
+                                <div class="carousel-caption">
+                                    <h3>Beach Paradise</h3>
+                                    <p>Crystal clear waters and golden sand</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?w=800&h=500&fit=crop" alt="Forest">
+                                <div class="carousel-caption">
+                                    <h3>Forest Trail</h3>
+                                    <p>Peaceful path through nature</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1514539079130-25950c84af65?w=800&h=500&fit=crop" alt="City">
+                                <div class="carousel-caption">
+                                    <h3>City Lights</h3>
+                                    <p>Urban beauty at night</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=800&h=500&fit=crop" alt="Sunset">
+                                <div class="carousel-caption">
+                                    <h3>Sunset Sky</h3>
+                                    <p>Colors painting the horizon</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-controls">
+                            <button class="carousel-btn" onclick="prevSlide()">‹</button>
+                            <button class="carousel-btn" onclick="nextSlide()">›</button>
+                        </div>
+                    </div>
+
+                    <div class="carousel-indicators" id="indicators"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TAB 3: API DATA FETCH ============ -->
+        <div id="api" class="main-tab-content">
+            <div class="api-content">
+                <h2 style="color: #2d3748; font-size: 1.8rem; margin-bottom: 10px; text-align: center;">
+                    Fetch Real-Time Data from APIs
+                </h2>
+                <p style="color: #718096; text-align: center; margin-bottom: 30px;">
+                    Interact with external APIs to get weather, jokes, and user data
+                </p>
+
+                <div class="api-grid">
+                    <!-- Weather API Card -->
+                    <div class="api-card">
+                        <div class="api-card-header">
+                            <div class="api-icon">🌤️</div>
+                            <div class="api-card-title">
+                                <h3>Weather API</h3>
+                                <p>Get current weather data</p>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="cityInput">Enter City Name</label>
+                            <input type="text" id="cityInput" placeholder="e.g., London, Tokyo" value="London">
+                        </div>
+
+                        <button class="api-btn" onclick="fetchWeather()">Get Weather</button>
+                        <div id="weatherResult"></div>
+                    </div>
+
+                    <!-- Joke API Card -->
+                    <div class="api-card">
+                        <div class="api-card-header">
+                            <div class="api-icon">😂</div>
+                            <div class="api-card-title">
+                                <h3>Joke API</h3>
+                                <p>Get random jokes</p>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="jokeCategory">Select Category</label>
+                            <select id="jokeCategory">
+                                <option value="Any">Any Category</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Misc">Miscellaneous</option>
+                                <option value="Pun">Pun</option>
+                            </select>
+                        </div>
+
+                        <button class="api-btn" onclick="fetchJoke()">Get Joke</button>
+                        <div id="jokeResult"></div>
+                    </div>
+                </div>
+
+                <!-- Random User Card -->
+                <div class="api-card" style="max-width: 800px; margin: 0 auto;">
+                    <div class="api-card-header">
+                        <div class="api-icon">👤</div>
+                        <div class="api-card-title">
+                            <h3>Random User API</h3>
+                            <p>Generate random user profiles</p>
+                        </div>
+                    </div>
+
+                    <button class="api-btn" onclick="fetchRandomUser()">Generate Random User</button>
+                    <div id="userResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ MAIN TAB SWITCHING ============
+        function switchMainTab(tabName) {
+            const tabs = document.querySelectorAll('.main-tab-content');
+            const buttons = document.querySelectorAll('.main-tab-button');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ============ SUB TAB SWITCHING ============
+        function switchSubTab(tabName) {
+            const tabs = document.querySelectorAll('.sub-tab-content');
+            const buttons = document.querySelectorAll('.sub-tab-button');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ============ QUIZ JAVASCRIPT ============
+        const quizData = [
+            {
+                question: "What does DOM stand for in JavaScript?",
+                options: ["Document Object Model", "Data Object Management", "Digital Optimization Method", "Document Orientation Mode"],
+                correct: 0
+            },
+            {
+                question: "Which method is used to add an element at the end of an array?",
+                options: ["push()", "pop()", "shift()", "unshift()"],
+                correct: 0
+            },
+            {
+                question: "What keyword is used to declare a constant variable?",
+                options: ["var", "let", "const", "static"],
+                correct: 2
+            },
+            {
+                question: "Which operator is used for strict equality comparison?",
+                options: ["==", "===", "=", "!="],
+                correct: 1
+            },
+            {
+                question: "What is the correct way to write a JavaScript array?",
+                options: [
+                    "var colors = 'red', 'green', 'blue'",
+                    "var colors = (1:'red', 2:'green', 3:'blue')",
+                    "var colors = ['red', 'green', 'blue']",
+                    "var colors = 1 = ('red'), 2 = ('green')"
+                ],
+                correct: 2
+            },
+            {
+                question: "Which event occurs when a user clicks on an HTML element?",
+                options: ["onmouseclick", "onchange", "onclick", "onmouseover"],
+                correct: 2
+            },
+            {
+                question: "How do you write a single-line comment in JavaScript?",
+                options: ["// This is a comment", "/* This is a comment */", "<!-- This is a comment -->", "# This is a comment"],
+                correct: 0
+            },
+            {
+                question: "What will 'typeof null' return?",
+                options: ["'null'", "'undefined'", "'object'", "'number'"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswers = new Array(quizData.length).fill(null);
+        let quizSubmitted = false;
+
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            document.getElementById('question').textContent = `Question ${currentQuestion + 1} of ${quizData.length}: ${question.question}`;
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                
+                if (quizSubmitted) {
+                    if (index === question.correct) {
+                        optionDiv.classList.add('correct');
+                    } else if (index === selectedAnswers[currentQuestion]) {
+                        optionDiv.classList.add('incorrect');
+                    }
+                    optionDiv.style.cursor = 'default';
+                } else {
+                    if (selectedAnswers[currentQuestion] === index) {
+                        optionDiv.classList.add('selected');
+                    }
+                    optionDiv.onclick = () => selectOption(index);
+                }
+                
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            updateButtons();
+            updateProgress();
+        }
+
+        function selectOption(index) {
+            if (quizSubmitted) return;
+            selectedAnswers[currentQuestion] = index;
+            loadQuestion();
+        }
+
+        function updateButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').style.display = currentQuestion === quizData.length - 1 ? 'none' : 'block';
+            document.getElementById('submitBtn').style.display = currentQuestion === quizData.length - 1 && !quizSubmitted ? 'block' : 'none';
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function submitQuiz() {
+            if (selectedAnswers.includes(null)) {
+                alert('Please answer all questions before submitting!');
+                return;
+            }
+
+            quizSubmitted = true;
+            let score = 0;
+
+            selectedAnswers.forEach((answer, index) => {
+                if (answer === quizData[index].correct) {
+                    score++;
+                }
+            });
+
+            const percentage = (score / quizData.length * 100).toFixed(0);
+            
+            document.getElementById('quiz-content').style.display = 'none';
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <div class="result-card">
+                    <h2>Quiz Complete! 🎉</h2>
+                    <div class="score">${percentage}%</div>
+                    <p style="font-size: 1.2rem; margin-bottom: 25px;">
+                        You scored ${score} out of ${quizData.length} questions correctly!
+                    </p>
+                    <button class="btn btn-primary" onclick="restartQuiz()">Restart Quiz</button>
+                    <button class="btn btn-secondary" onclick="reviewAnswers()" style="margin-left: 10px;">Review Answers</button>
+                </div>
+            `;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            selectedAnswers = new Array(quizData.length).fill(null);
+            quizSubmitted = false;
+            document.getElementById('quiz-content').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            loadQuestion();
+        }
+
+        function reviewAnswers() {
+            document.getElementById('quiz-content').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            currentQuestion = 0;
+            loadQuestion();
+        }
+
+        // ============ CAROUSEL JAVASCRIPT ============
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+
+        function createIndicators() {
+            const indicatorsContainer = document.getElementById('indicators');
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator';
+                if (i === 0) indicator.classList.add('active');
+                indicator.onclick = () => goToSlide(i);
+                indicatorsContainer.appendChild(indicator);
+            }
+        }
+
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            const indicators = document.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        let autoPlay = setInterval(nextSlide, 4000);
+
+        document.querySelector('.carousel').addEventListener('mouseenter', () => {
+            clearInterval(autoPlay);
+        });
+
+        document.querySelector('.carousel').addEventListener('mouseleave', () => {
+            autoPlay = setInterval(nextSlide, 4000);
+        });
+
+        // ============ API JAVASCRIPT ============
+        async function fetchWeather() {
+            const city = document.getElementById('cityInput').value.trim();
+            const resultDiv = document.getElementById('weatherResult');
+
+            if (!city) {
+                resultDiv.innerHTML = '<div class="error">Please enter a city name!</div>';
+                return;
+            }
+
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div>Fetching weather data...</div>';
+
+            try {
+                const response = await fetch(`https://wttr.in/${encodeURIComponent(city)}?format=j1`);
+                
+                if (!response.ok) throw new Error('City not found');
+
+                const data = await response.json();
+                const current = data.current_condition[0];
+                const location = data.nearest_area[0];
+
+                const weatherHTML = `
+                    <div class="weather-display">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">
+                            ${location.areaName[0].value}, ${location.country[0].value}
+                        </h3>
+                        <div class="weather-main">
+                            <div>
+                                <div class="weather-temp">${current.temp_C}°C</div>
+                                <p style="font-size: 1.1rem; opacity: 0.9;">${current.weatherDesc[0].value}</p>
+                            </div>
+                            <div class="weather-icon">☀️</div>
+                        </div>
+                        <div class="weather-details">
+                            <div class="weather-item">
+                                <div class="weather-item-label">Feels Like</div>
+                                <div class="weather-item-value">${current.FeelsLikeC}°C</div>
+                            </div>
+                            <div class="weather-item">
+                                <div class="weather-item-label">Humidity</div>
+                                <div class="weather-item-value">${current.humidity}%</div>
+                            </div>
+                            <div class="weather-item">
+                                <div class="weather-item-label">Wind Speed</div>
+                                <div class="weather-item-value">${current.windspeedKmph} km/h</div>
+                            </div>
+                            <div class="weather-item">
+                                <div class="weather-item-label">Pressure</div>
+                                <div class="weather-item-value">${current.pressure} mb</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                resultDiv.innerHTML = weatherHTML;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">Error: ${error.message}. Please try again.</div>`;
+            }
+        }
+
+        async function fetchJoke() {
+            const category = document.getElementById('jokeCategory').value;
+            const resultDiv = document.getElementById('jokeResult');
+
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div>Fetching joke...</div>';
+
+            try {
+                const response = await fetch(`https://v2.jokeapi.dev/joke/${category}`);
+                
+                if (!response.ok) throw new Error('Failed to fetch joke');
+
+                const data = await response.json();
+
+                let jokeHTML = '';
+
+                if (data.type === 'single') {
+                    jokeHTML = `
+                        <div class="joke-display">
+                            <div class="joke-text">${data.joke}</div>
+                            <span class="joke-category">📂 ${data.category}</span>
+                        </div>
+                    `;
+                } else {
+                    jokeHTML = `
+                        <div class="joke-display">
+                            <div class="joke-text">${data.setup}</div>
+                            <div class="joke-punchline">${data.delivery}</div>
+                            <span class="joke-category">📂 ${data.category}</span>
+                        </div>
+                    `;
+                }
+
+                resultDiv.innerHTML = jokeHTML;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">Error: ${error.message}. Please try again.</div>`;
+            }
+        }
+
+        async function fetchRandomUser() {
+            const resultDiv = document.getElementById('userResult');
+
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div>Generating random user...</div>';
+
+            try {
+                const response = await fetch('https://randomuser.me/api/');
+                
+                if (!response.ok) throw new Error('Failed to fetch user data');
+
+                const data = await response.json();
+                const user = data.results[0];
+
+                const userHTML = `
+                    <div class="user-display">
+                        <div class="user-profile">
+                            <img src="${user.picture.large}" alt="User Avatar" class="user-avatar">
+                            <div class="user-info">
+                                <h4>${user.name.title} ${user.name.first} ${user.name.last}</h4>
+                                <p>📧 ${user.email}</p>
+                                <p>📱 ${user.phone}</p>
+                            </div>
+                        </div>
+                        <div class="user-details">
+                            <div class="user-item">
+                                <div style="opacity: 0.8; margin-bottom: 5px;">Gender</div>
+                                <div style="font-size: 1.1rem; font-weight: bold;">${user.gender.toUpperCase()}</div>
+                            </div>
+                            <div class="user-item">
+                                <div style="opacity: 0.8; margin-bottom: 5px;">Age</div>
+                                <div style="font-size: 1.1rem; font-weight: bold;">${user.dob.age} years</div>
+                            </div>
+                            <div class="user-item">
+                                <div style="opacity: 0.8; margin-bottom: 5px;">Location</div>
+                                <div style="font-size: 1.1rem; font-weight: bold;">${user.location.city}, ${user.location.country}</div>
+                            </div>
+                            <div class="user-item">
+                                <div style="opacity: 0.8; margin-bottom: 5px;">Nationality</div>
+                                <div style="font-size: 1.1rem; font-weight: bold;">${user.nat}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                resultDiv.innerHTML = userHTML;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">Error: ${error.message}. Please try again.</div>`;
+            }
+        }
+
+        // Initialize
+        loadQuestion();
+        createIndicators();
+        window.onload = function() {
+            fetchWeather();
+        };
+    </script>
+</body>
+</html>
